@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Profile Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #2a5298;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .fake {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        .real {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .probability {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Fake Profile Detection</h2>
+
+    <form method="POST">
+        <input type="number" name="followers" placeholder="Number of Followers" required>
+        <input type="number" name="following" placeholder="Number of Following" required>
+        <input type="number" name="bio_length" placeholder="Bio Length (words)" required>
+        <input type="number" name="account_age" placeholder="Account Age (days)" required>
+
+        <select name="has_dp">
+            <option value="yes">Has Profile Picture</option>
+            <option value="no">No Profile Picture</option>
+        </select>
+
+        <button type="submit">Check Profile</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box {% if result == 'FAKE PROFILE' %}fake{% else %}real{% endif %}">
+            {{ result }}
+            <div class="probability">
+                Probability Score: {{ probability }}
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
